@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>New Year Bouquet &amp; Treat Creator</title>
+<link rel="icon" href="assets/flowers/tulip.webp">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="editor" hidden>
+  <main class="workbench">
+    <div class="actions">
+      <button id="preview" class="preview"><svg viewBox="0 0 24 24"><path d="M1.5 12s4.2-7.5 10.5-7.5S22.5 12 22.5 12 18.3 19.5 12 19.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>Preview</button>
+      <button class="dark" id="create">Create link <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    </div>
+    <section class="canvas" aria-label="Your bouquet">
+      <div class="composition" id="composition">
+        <div id="builder-art"></div>
+        <button class="empty-help" id="start"><span>Pick your first flower</span>
+          <svg viewBox="0 0 106 46" fill="none"><path d="M4 8c19 32 56 21 47 10-9-10-24 23 50 10m-10-8 11 8-10 9"/></svg>
+        </button>
+        <button id="attached-treat" aria-label="Change treat" hidden></button>
+        <button id="attached-note" aria-label="Edit letter" hidden></button>
+      </div>
+    </section>
+    <div class="tools">
+      <button class="icon" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 3 10l6 5M4 10h10c9 0 9 11 0 11h-2"/></svg></button>
+      <button class="icon" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 6 5-6 5m5-5H10c-9 0-9 11 0 11h2"/></svg></button>
+      <button class="subtle" id="clear">Clear all</button>
+      <output id="quantity" aria-live="polite"></output>
+    </div>
+  </main>
+  <aside id="panel" aria-label="Bouquet options">
+    <nav id="tabs" aria-label="Customize"></nav>
+    <div id="sections"></div>
+  </aside>
+</div>
+<main id="recipient" hidden>
+  <nav id="preview-actions" hidden><button id="edit">Back to editor</button><button class="dark" id="preview-link">Create link</button></nav>
+  <header><h1 id="greeting" tabindex="-1"></h1><p id="signature"></p></header>
+  <section id="gifts">
+    <div id="letter-side">
+      <button id="open-letter" aria-expanded="false" aria-controls="open-paper">
+        <span class="envelope"><span class="interior"></span><span class="pocket"></span><span class="flap"></span><span class="seal"></span></span>
+        <span class="underline">Open letter</span>
+      </button>
+      <div id="open-paper" hidden>
+        <article id="message-card" tabindex="0" aria-label="Your letter"></article>
+        <button class="underline" id="fold">Fold letter</button>
+      </div>
+    </div>
+    <div id="hero" class="gift-art"></div>
+    <div id="treat-side" aria-label="A little treat"></div>
+  </section>
+  <a id="fresh" href="./">Create your own</a>
+</main>
+<dialog id="share" aria-labelledby="share-title">
+  <button class="icon" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+  <img src="assets/paper/plane.webp" alt="" width="116" height="100">
+  <h2 id="share-title" aria-live="polite">Making your link…</h2>
+  <div id="ready" hidden>
+    <p>Anyone with this link can open your gift.</p>
+    <div class="copy-row"><input type="text" id="url" readonly aria-label="Gift link"><button class="dark" id="copy">Copy link</button></div>
+    <p id="copy-status" role="status"></p>
+  </div>
+</dialog>
+<div id="status" role="status" hidden></div>
+<noscript>Enable JavaScript to arrange a bouquet or open a gift.</noscript>
+</body>
+</html>
